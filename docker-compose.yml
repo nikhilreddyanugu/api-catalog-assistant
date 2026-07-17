@@ -1,0 +1,13 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    # Optional: provide an LLM key. Without one, the assistant runs fully via
+    # the deterministic heuristic agent. Create a .env from .env.example.
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PORT: "3000"
+      HOST: "0.0.0.0"
